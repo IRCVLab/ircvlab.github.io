@@ -29,7 +29,7 @@
       is_first: false
     - link: soonmin-hwang
       is_corresponding: true
-  title: "Right Results, Wrong Reasons: Auditing Behavioral Reliance in Motion Forecasting"
+  title: "Beyond Accuracy: Auditing Agent-Removal Sensitivity in Motion Forecasting"
   journal: "Neural Information Processing Systems (NeurIPS)"
   pubdate:
     year: 2026
