@@ -27,7 +27,7 @@ permalink: /infrastructure.html
 ### Sensors and Platform
 - RGB Cameras, LiDARs, Radars
 - Hyundai Ioniq 5
-- Hyundai Genesis EQ900
+- Dual-arm Robots: Franka Research3 Facelift, OpenArm2.0
 
 
 <br>
@@ -38,6 +38,16 @@ permalink: /infrastructure.html
   <img src="/images/infrastructure/cam.png" style="width: 200px;">
   <img src="/images/infrastructure/lidar.jpeg" style="width: 200px;">
   <img src="/images/infrastructure/server.png" style="width: 200px;">
-  <img src="/images/infrastructure/eq.png" style="width: 200px;">
   <img src="/images/infrastructure/hwangcar_bg_.png" style="width: 200px;">
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 24px;">
+  <figure style="flex: 1 1 260px; max-width: 420px; margin: 0;">
+    <img src="{{ '/images/infrastructure/franka-research3-facelift.jpg' | relative_url }}" alt="Franka Research3 Facelift robot" loading="lazy" style="width: 100%; height: 240px; object-fit: contain; background: #fff;">
+    <figcaption style="margin-top: 8px; text-align: center;">Franka Research3 Facelift<br><small>Image: <a href="https://roas.co.kr/franka-research3-facelift/">Franka Robotics / ROAS</a></small></figcaption>
+  </figure>
+  <figure style="flex: 1 1 260px; max-width: 420px; margin: 0;">
+    <img src="{{ '/images/infrastructure/openarm2-white.png' | relative_url }}" alt="OpenArm2.0 dual-arm robot" loading="lazy" style="width: 100%; height: 240px; object-fit: contain; background: #fff;">
+    <figcaption style="margin-top: 8px; text-align: center;">OpenArm2.0<br><small>Image: <a href="https://shop.wowrobo.com/products/openarm-2">WowRobo</a></small></figcaption>
+  </figure>
 </div>
