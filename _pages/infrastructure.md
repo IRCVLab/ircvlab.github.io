@@ -27,7 +27,6 @@ permalink: /infrastructure.html
 ### Sensors and Platform
 - RGB Cameras, LiDARs, Radars
 - Hyundai Ioniq 5
-- Dual-arm Robots: Franka Research3 Facelift, OpenArm2.0
 
 
 <br>
@@ -41,7 +40,13 @@ permalink: /infrastructure.html
   <img src="/images/infrastructure/hwangcar_bg_.png" style="width: 200px;">
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 24px;">
+<br>
+
+### Robots
+- Franka Research3 Facelift
+- OpenArm2.0
+
+<div markdown="0" style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 24px;">
   <figure style="flex: 1 1 260px; max-width: 420px; margin: 0;">
     <img src="{{ '/images/infrastructure/FR3-facelift-002.jpg' | relative_url }}" alt="Franka Research3 Facelift robot" loading="lazy" style="width: 100%; height: 240px; object-fit: contain; background: #fff;">
     <figcaption style="margin-top: 8px; text-align: center;">Franka Research3 Facelift<br><small>Image: <a href="https://roas.co.kr/franka-research3-facelift/">Franka Robotics / ROAS</a></small></figcaption>
