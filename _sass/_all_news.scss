@@ -13,10 +13,27 @@
     padding: 1rem;
     border-bottom: 1px solid #ccc;
     
-    > div:not(.news-links) {
+    > div:not(.news-links):not(.news-meta) {
       margin-bottom: 0;
     }
     
+    .news-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+
+      .news-date,
+      .news-tag {
+        margin: 0;
+      }
+
+      .news-date {
+        text-align: left;
+      }
+    }
+
     .news-date {
       font-size: 1.4rem;
       color: #666;

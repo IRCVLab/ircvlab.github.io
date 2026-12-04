@@ -1,0 +1,63 @@
+// Shared colors keep news filters and article tags consistent.
+$news-type-colors: (
+  "all": (#f1f5f9, #475569, #cbd5e1),
+  "Award": (#fff7df, #92610b, #eed69c),
+  "Paper Accepted": (#eef2ff, #4f46a5, #c7cff5),
+  "New Members": (#e8f6ef, #26734e, #b7dfca),
+  "Career": (#fff0e7, #a34e24, #f0c9b1),
+  "Notice": (#fff0f4, #a43e62, #efc1d0),
+  "Service": (#f5edff, #7b45a1, #dac4ed),
+  "Infra Update": (#e6f5f8, #236b7c, #b4dce4)
+);
+
+@each $type, $colors in $news-type-colors {
+  .news-type-filters .news-tab[data-type="#{$type}"],
+  .news-full .news-item .news-tag[data-type="#{$type}"],
+  .news-brief .news-item .news-tag[data-type="#{$type}"] {
+    background-color: nth($colors, 1);
+    color: nth($colors, 2);
+    border: 1px solid nth($colors, 3);
+  }
+
+  .news-type-filters .news-tab[data-type="#{$type}"].active {
+    background-color: nth($colors, 2);
+    border-color: nth($colors, 2);
+    color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+  }
+}
+
+$news-year-colors: (
+  "all": (#f1f5f9, #475569),
+  "2026": (#eef2ff, #4f46a5),
+  "2025": (#e6f5f8, #236b7c),
+  "2024": (#e8f6ef, #26734e),
+  "2023": (#fff0e7, #a34e24)
+);
+
+@each $year, $colors in $news-year-colors {
+  .news-tabs .news-tab[data-year="#{$year}"] {
+    background-color: nth($colors, 1);
+    border-color: nth($colors, 2);
+    color: nth($colors, 2);
+  }
+
+  .news-tabs .news-tab[data-year="#{$year}"].active {
+    background-color: nth($colors, 2);
+    color: #fff;
+  }
+}
+
+.news-type-filters .news-tab,
+.news-tabs .news-tab {
+  transition: box-shadow 0.15s ease;
+
+  &:hover {
+    box-shadow: 0 0 0 2px currentColor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #334155;
+    outline-offset: 3px;
+  }
+}

@@ -12,11 +12,28 @@
   .news-item {
     padding: 0.9rem 1.2rem;
     
+    .news-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+
+      .news-date,
+      .news-tag {
+        margin: 0;
+      }
+
+      .news-date {
+        text-align: left;
+      }
+    }
+
     .news-date {
       font-size: 1.1rem;
       color: #666;
       margin-bottom: 0.5rem;
-      text-align: right !important;
+      text-align: left;
     }
     
     .news-headline {

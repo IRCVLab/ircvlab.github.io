@@ -21,12 +21,15 @@
 
   {% if allowed_tags contains tagCandidate %}
   <div class="news-item">
+    <div class="news-meta">
+      <span class="news-date">{{ article.date }}</span>
+      <span class="news-tag" data-type="{{ tagCandidate | escape }}">{{ tagCandidate }}</span>
+    </div>
     {% if article.headline contains ":" %}
     {% if tagCandidate contains "http" or tagCandidate contains "https" %}
     <p class="news-headline"><em>{{ article.headline }}</em></p>
     {% else %}
     <p class="news-headline">
-      <span class="news-tag">{{ tagCandidate }}</span><br>
       <span class="news-headline-text">
         {{ article.headline | remove_first: tagCandidate | remove_first: ":" | strip }}
       </span>
@@ -35,7 +38,6 @@
     {% else %}
     <p class="news-headline"><em>{{ article.headline }}</em></p>
     {% endif %}
-    <p class="news-date">{{ article.date }}</p>
   </div>
   {% assign news_count = news_count | plus: 1 %}
   {% endif %}

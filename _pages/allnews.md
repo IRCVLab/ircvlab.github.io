@@ -101,7 +101,7 @@ permalink: /allnews.html
 <div class="news-type-filters" role="group" aria-label="Filter by type">
   <strong>Filter by type:</strong>
   <button type="button" class="news-tab active" data-type="all" aria-pressed="true">All</button>
-  {% assign news_types = "Award,Paper Accepted,New Members,Career,Notice,Service,Lab Event,Event,Update" | split: "," %}
+  {% assign news_types = "Award,Paper Accepted,New Members,Career,Notice,Service,Infra Update" | split: "," %}
   {% for news_type in news_types %}
   <button type="button" class="news-tab" data-type="{{ news_type }}" aria-pressed="false">{{ news_type }}</button>
   {% endfor %}
@@ -116,11 +116,14 @@ permalink: /allnews.html
 {% assign tagCandidate = parts[0] | strip %}
 <div class="news-item" data-year="{{ year }}" data-type="{{ tagCandidate | escape }}">
 {% assign remainder = article.headline | remove_first: tagCandidate | remove_first: ":" | strip %}
+<div class="news-meta">
+  <span class="news-date">{{ article.date }}</span>
+  {% if news_types contains tagCandidate %}<span class="news-tag" data-type="{{ tagCandidate | escape }}">{{ tagCandidate }}</span>{% endif %}
+</div>
 {% if article.headline contains ":" %}
 {% if tagCandidate contains "http" or tagCandidate contains "https" %}
 <span class="news-headline-text">{{ article.headline }}</span>
 {% else %}
-<span class="news-tag">{{ tagCandidate }}</span><br>
 <span class="news-headline-text">{{ remainder }}</span>
 {% endif %}
 {% else %}
@@ -131,7 +134,6 @@ permalink: /allnews.html
 <p class="news-description">{{ article.description }}</p>
 {% endif %}
 
-<p class="news-date">{{ article.date }}</p>
 
 {% if article.photos %}
 <div markdown="0">
