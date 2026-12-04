@@ -18,19 +18,19 @@ permalink: /team/
 
 --- -->
 
-## Staff
+### Staff
 {% assign selected_categories = "staff" | split:',' %}
 {% include team_list.html %}
 
 ---
 
-### Postdoc
+### Postdocs
 {% assign selected_categories = "postdoc" | split:',' %}
 {% include team_list.html %}
 
 ---
 
-### Ph.D. and Ph.D. Integrated Students
+### Ph.D Students
 {% assign selected_categories = "phd-student,integrated-student" | split:',' %}
 {% include team_list.html %}
 

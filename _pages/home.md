@@ -67,7 +67,7 @@ At the IRCV Lab, we are dedicated to pioneering research in perception, sensor f
             </div>
         </div>
         <div class="item">
-            <img src="{{ site.url }}{{ site.baseurl }}/images/gallery/winter_workshop2026/winter1.JPG" alt="Slide 1" />
+            <img src="{{ site.url }}{{ site.baseurl }}/images/gallery/42dot2026/5.jpg" alt="42dot 2026 group photo" />
         </div>
         <div class="item">
             <img src="{{ site.url }}{{ site.baseurl }}/images/gallery/kccv2025/kccv5.png" alt="Slide 2" />

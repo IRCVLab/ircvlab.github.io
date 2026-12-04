@@ -2,6 +2,11 @@
 {% assign member_list = active_members | where_exp:"memb", "selected_categories contains memb.category" %}
 {% assign members_sorted = member_list | sort: "end_date" | reverse %}
 
+{% if include.title %}
+<h3 class="alumni-section-title">{{ include.title }} <span class="alumni-count">({{ member_list | size }})</span></h3>
+{% endif %}
+
+{% if member_list.size > 0 %}
 <div class="member-grid" markdown="0">
 {% for person in members_sorted %}
 <div class="member-card{% if person.link %} member-card--link{% endif %}" {% if person.link %}data-href="{{ site.url }}{{ site.baseurl }}/team/{{ person.link }}"{% endif %}>
@@ -20,3 +25,4 @@
 </div>
 {% endfor %}
 </div>
+{% endif %}

@@ -45,6 +45,18 @@ permalink: /allnews.html
   margin: 15px 0;
 }
 
+.news-type-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0 25px;
+}
+
+.news-type-filters .news-tab {
+  margin-right: 0;
+}
+
 .news-tab {
   display: inline-block;
   margin-right: 8px;
@@ -86,13 +98,23 @@ permalink: /allnews.html
   <button class="news-tab" data-year="2023">2023</button>
 </div>
 
+<div class="news-type-filters" role="group" aria-label="Filter by type">
+  <strong>Filter by type:</strong>
+  <button type="button" class="news-tab active" data-type="all" aria-pressed="true">All</button>
+  {% assign news_types = "Award,Paper Accepted,New Members,Career,Notice,Service,Lab Event,Event,Update" | split: "," %}
+  {% for news_type in news_types %}
+  <button type="button" class="news-tab" data-type="{{ news_type }}" aria-pressed="false">{{ news_type }}</button>
+  {% endfor %}
+</div>
+
 <div class="news-full">
-{% assign allnews = site.data.news_2026 | concat: site.data.news_2025 | concat: site.data.news_2024 | concat: site.data.news_2023 %}
-{% for article in allnews %}
-{% assign year = article.date | split: " " | last %}
-<div class="news-item" data-year="{{ year }}">
+{% assign news_years = "2026,2025,2024,2023" | split: "," %}
+{% for year in news_years %}
+{% assign news_key = "news_" | append: year %}
+{% for article in site.data[news_key] %}
 {% assign parts = article.headline | split: ":" %}
 {% assign tagCandidate = parts[0] | strip %}
+<div class="news-item" data-year="{{ year }}" data-type="{{ tagCandidate | escape }}">
 {% assign remainder = article.headline | remove_first: tagCandidate | remove_first: ":" | strip %}
 {% if article.headline contains ":" %}
 {% if tagCandidate contains "http" or tagCandidate contains "https" %}
@@ -113,7 +135,7 @@ permalink: /allnews.html
 
 {% if article.photos %}
 <div markdown="0">
-  {% assign mainId = "main-photo-" | append: forloop.index0 %}
+  {% assign mainId = "main-photo-" | append: year | append: "-" | append: forloop.index0 %}
   <div class="news-gallery" data-gallery-id="{{ mainId }}">
     <div class="news-main-photo">
       <button class="news-arrow prev" type="button" aria-label="Previous image">&#10094;</button>
@@ -138,36 +160,62 @@ permalink: /allnews.html
 {% endif %}
 </div>
 {% endfor %}
+{% endfor %}
+
+<p id="news-empty" role="status" hidden>No news matches the selected filters.</p>
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    var tabs = document.querySelectorAll('.news-tab');
-    var items = document.querySelectorAll('.news-item');
+    var tabs = document.querySelectorAll('.news-tabs .news-tab');
+    var typeTabs = document.querySelectorAll('.news-type-filters .news-tab');
+    var items = document.querySelectorAll('.news-full .news-item');
+    var selectedYear = 'all';
+    var selectedType = 'all';
 
-    function filterByYear(year) {
+    function applyFilters() {
+      var visibleCount = 0;
       items.forEach(function (item) {
         var itemYear = item.getAttribute('data-year');
-        if (year === 'all' || itemYear === year) {
+        var itemType = item.getAttribute('data-type');
+        if ((selectedYear === 'all' || itemYear === selectedYear) &&
+            (selectedType === 'all' || itemType === selectedType)) {
           item.style.display = '';
+          visibleCount++;
         } else {
           item.style.display = 'none';
         }
       });
+      document.getElementById('news-empty').hidden = visibleCount > 0;
     }
 
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
-        var year = tab.getAttribute('data-year');
+        selectedYear = tab.getAttribute('data-year');
 
-        tabs.forEach(function (t) { t.classList.remove('active'); });
+        tabs.forEach(function (t) { t.classList.remove('active'); t.setAttribute('aria-pressed', 'false'); });
         tab.classList.add('active');
+        tab.setAttribute('aria-pressed', 'true');
 
-        filterByYear(year);
+        applyFilters();
+      });
+      tab.setAttribute('aria-pressed', tab.classList.contains('active') ? 'true' : 'false');
+    });
+
+    typeTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        selectedType = tab.getAttribute('data-type');
+        typeTabs.forEach(function (t) {
+          t.classList.remove('active');
+          t.setAttribute('aria-pressed', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-pressed', 'true');
+        applyFilters();
       });
     });
 
     // 초기 상태: All 탭
-    filterByYear('all');
+    applyFilters();
   });
 </script>
 

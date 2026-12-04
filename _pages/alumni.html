@@ -8,10 +8,14 @@ permalink: /alumni/
 
 <h2>Alumni</h2>
 
-<br />
+{% assign selected_categories = "postdoc" | split:',' %}
+{% include alumni_list.html title="Postdoc Alumni" %}
+
+{% assign selected_categories = "phd-student,integrated-student" | split:',' %}
+{% include alumni_list.html title="Ph.D Graduates" %}
 
 {% assign selected_categories = "ms-student" | split:',' %}
-{% include alumni_list.html %}
+{% include alumni_list.html title="M.S. Graduates" %}
 
 
 
