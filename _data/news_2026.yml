@@ -32,6 +32,12 @@
 - date: May 15, 2026
   headline: "Award: Donguk, Jaehyeon and Yewon won 2nd place in the DriveX Grand Challenge (CVPR 2026 Workshop)! 🎉"
   description: "Contributed by Donguk Kim, Jaehyeon Cho, Yewon Song and Soonmin Hwang"
+  photos:
+    - /images/news/cvpr_v2x_award_1.jpg
+    - /images/news/cvpr_v2x_award_2.jpg
+  links:
+    - title: "[한겨레] 관련 뉴스"
+      url: "https://www.hani.co.kr/arti/economy/biznews/1262077.html"
 
 - date: May 1, 2026
   headline: "Career: Congratulations to Gwangik Shin for the Internship at NAVER LABS!  🎉"

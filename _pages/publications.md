@@ -9,7 +9,7 @@ permalink: /publications/
 
 ## Publications
 
-{% assign publication_years = site.data.publist | map: "pubdate" | map: "year" | uniq | sort | reverse %}
+{% assign publication_years = "2027,2026,2025" | split: "," %}
 <div class="publication-year-filters" role="group" aria-label="Filter by Year">
   <strong>Filter by Year:</strong>
   <button type="button" class="publication-year-filter active" data-year="all" aria-pressed="true">All</button>

@@ -101,7 +101,7 @@ permalink: /allnews.html
 <div class="news-type-filters" role="group" aria-label="Filter by type">
   <strong>Filter by type:</strong>
   <button type="button" class="news-tab active" data-type="all" aria-pressed="true">All</button>
-  {% assign news_types = "Award,Paper Accepted,New Members,Career,Notice,Service,Infra Update" | split: "," %}
+  {% assign news_types = "Paper Accepted,Award,Service,Infra Update,New Members,Career,Notice" | split: "," %}
   {% for news_type in news_types %}
   <button type="button" class="news-tab" data-type="{{ news_type }}" aria-pressed="false">{{ news_type }}</button>
   {% endfor %}

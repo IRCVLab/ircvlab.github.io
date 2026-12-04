@@ -1,12 +1,12 @@
 <div class="well well-news news-brief">
   <div class="news-header-bar clearfix">
-    <h4 class="news-header pull-left">News</h4>
+    <h4 class="news-header pull-left">Latest News</h4>
     <h5 class="see-all pull-right"><a href="{{ site.url }}{{ site.baseurl }}/allnews.html" class="news-more-link">more
         news</a></h5>
   </div>
-  {% assign news_limit = 15 %}
+  {% assign news_limit = 10 %}
   {% assign news_count = 0 %}
-  {% assign allowed_tags = "Award,Paper Accepted,New Members,Career,Notice,Service" | split: "," %}
+  {% assign allowed_tags = "Award,Paper Accepted,New Members,Career,Notice,Service,Infra Update" | split: "," %}
 
   {% assign years = "2026,2025,2024,2023" | split: "," %}
   {% for year in years %}
