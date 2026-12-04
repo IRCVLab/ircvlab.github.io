@@ -11,7 +11,6 @@ $news-type-colors: (
 );
 
 @each $type, $colors in $news-type-colors {
-  .news-type-filters .news-tab[data-type="#{$type}"],
   .news-full .news-item .news-tag[data-type="#{$type}"],
   .news-brief .news-item .news-tag[data-type="#{$type}"] {
     background-color: nth($colors, 1);
@@ -27,29 +26,13 @@ $news-type-colors: (
   }
 }
 
-$news-year-colors: (
-  "all": (#f1f5f9, #475569),
-  "2026": (#eef2ff, #4f46a5),
-  "2025": (#e6f5f8, #236b7c),
-  "2024": (#e8f6ef, #26734e),
-  "2023": (#fff0e7, #a34e24)
-);
-
-@each $year, $colors in $news-year-colors {
-  .news-tabs .news-tab[data-year="#{$year}"] {
-    background-color: nth($colors, 1);
-    border-color: nth($colors, 2);
-    color: nth($colors, 2);
-  }
-
-  .news-tabs .news-tab[data-year="#{$year}"].active {
-    background-color: nth($colors, 2);
-    color: #fff;
-  }
+.news-type-filters .news-tab[data-type] {
+  background-color: #fff;
+  color: #333;
+  border: 1px solid #ddd;
 }
 
-.news-type-filters .news-tab,
-.news-tabs .news-tab {
+.news-type-filters .news-tab {
   transition: box-shadow 0.15s ease;
 
   &:hover {

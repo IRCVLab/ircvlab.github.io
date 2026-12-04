@@ -906,3 +906,31 @@ body {
 }
 .pub-badge--award { background: #fff3cd; color: #856404; }
 .pub-badge--cite  { background: #e8f5e9; color: #2e7d32; }
+
+.publication-year-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0 25px;
+}
+
+.publication-year-filter {
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  background-color: #f8f8f8;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: bold;
+
+  &.active {
+    border-color: #bfe1ff;
+    background-color: #e6f4ff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #334155;
+    outline-offset: 3px;
+  }
+}

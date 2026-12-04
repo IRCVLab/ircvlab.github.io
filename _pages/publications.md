@@ -9,6 +9,15 @@ permalink: /publications/
 
 ## Publications
 
+{% assign publication_years = site.data.publist | map: "pubdate" | map: "year" | uniq | sort | reverse %}
+<div class="publication-year-filters" role="group" aria-label="Filter by Year">
+  <strong>Filter by Year:</strong>
+  <button type="button" class="publication-year-filter active" data-year="all" aria-pressed="true">All</button>
+  {% for year in publication_years %}
+  <button type="button" class="publication-year-filter" data-year="{{ year }}" aria-pressed="false">{{ year }}</button>
+  {% endfor %}
+</div>
+
 <p style="text-align:right; margin-right: 5vw">
   <sup>*</sup> first author <br>
   <sup>&dagger;</sup> corresponding author
@@ -20,10 +29,10 @@ permalink: /publications/
 
 {% if publi.pubdate.year != current_year %}
 {% assign current_year = publi.pubdate.year %}
-<h3 class="pub-year-group">{{ current_year }}</h3>
+<h3 class="pub-year-group" data-publication-year="{{ current_year }}">{{ current_year }}</h3>
 {% endif %}
 
-<div class="pub-entry">
+<div class="pub-entry" data-publication-year="{{ publi.pubdate.year }}">
 
 {% if publi.marked %}<span style="color: crimson">‣</span>{% endif %}
 {%- assign paper_url = "" -%}
@@ -71,6 +80,26 @@ permalink: /publications/
 </div>
 
 {% endfor %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var buttons = document.querySelectorAll('.publication-year-filter');
+  var entries = document.querySelectorAll('[data-publication-year]');
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var year = button.getAttribute('data-year');
+      buttons.forEach(function (other) {
+        var selected = other === button;
+        other.classList.toggle('active', selected);
+        other.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      });
+      entries.forEach(function (entry) {
+        entry.style.display = year === 'all' || entry.getAttribute('data-publication-year') === year ? '' : 'none';
+      });
+    });
+  });
+});
+</script>
 
 <script>
 (async () => {
