@@ -18,12 +18,6 @@ permalink: /publications/
   {% endfor %}
 </div>
 
-<p style="text-align:right; margin-right: 5vw">
-  <sup>*</sup> first author <br>
-  <sup>&dagger;</sup> corresponding author
-
-</p>
-
 {% assign current_year = "" %}
 {% for publi in site.data.publist %}
 
@@ -80,6 +74,11 @@ permalink: /publications/
 </div>
 
 {% endfor %}
+
+<p style="text-align:right; margin-right: 5vw">
+  <sup>*</sup> first author <br>
+  <sup>&dagger;</sup> corresponding author
+</p>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {

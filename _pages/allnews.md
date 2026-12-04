@@ -41,31 +41,45 @@ permalink: /allnews.html
   color: #111;
   font-weight: bold;
 }
-.news-tabs {
+.news-tabs,
+.news-type-filters {
+  display: grid;
+  grid-template-columns: 8em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
   margin: 15px 0;
+  font-size: 1.1em;
 }
 
 .news-type-filters {
+  margin-bottom: 25px;
+}
+
+.news-filter-options {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin: 15px 0 25px;
+  gap: 10px;
 }
 
-.news-type-filters .news-tab {
-  margin-right: 0;
+@media (max-width: 480px) {
+  .news-tabs,
+  .news-type-filters {
+    grid-template-columns: 1fr;
+  }
 }
 
 .news-tab {
   display: inline-block;
-  margin-right: 8px;
-  padding: 4px 10px;
+  margin-right: 0;
+  min-height: 44px;
+  padding: 8px 16px;
   border-radius: 4px;
   border: 1px solid #ddd;
   background-color: #f8f8f8;
   cursor: pointer;
-  font-size: 0.9em;
+  font-family: inherit;
+  font-size: 1em;
   font-weight: bold;
 }
 
@@ -90,21 +104,26 @@ permalink: /allnews.html
   {% assign sorted_news = allnews | sort: "date" %}
   Then loop over sorted_news instead of allnews.
 {% endcomment %}
-<div class="news-tabs">
-  <button class="news-tab active" data-year="all">All</button>
-  <button class="news-tab" data-year="2026">2026</button>
-  <button class="news-tab" data-year="2025">2025</button>
-  <button class="news-tab" data-year="2024">2024</button>
-  <button class="news-tab" data-year="2023">2023</button>
+<div class="news-tabs" role="group" aria-label="Filter by Year">
+  <strong>Filter by Year:</strong>
+  <div class="news-filter-options">
+    <button type="button" class="news-tab active" data-year="all">All</button>
+    <button type="button" class="news-tab" data-year="2026">2026</button>
+    <button type="button" class="news-tab" data-year="2025">2025</button>
+    <button type="button" class="news-tab" data-year="2024">2024</button>
+    <button type="button" class="news-tab" data-year="2023">2023</button>
+  </div>
 </div>
 
 <div class="news-type-filters" role="group" aria-label="Filter by type">
   <strong>Filter by type:</strong>
+  <div class="news-filter-options">
   <button type="button" class="news-tab active" data-type="all" aria-pressed="true">All</button>
   {% assign news_types = "Paper Accepted,Award,Service,Infra Update,New Members,Career,Notice" | split: "," %}
   {% for news_type in news_types %}
   <button type="button" class="news-tab" data-type="{{ news_type }}" aria-pressed="false">{{ news_type }}</button>
   {% endfor %}
+  </div>
 </div>
 
 <div class="news-full">
